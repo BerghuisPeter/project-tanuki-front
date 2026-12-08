@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
-import { provideHttpClient } from "@angular/common/http";
+import { provideHttpClient, withXhr } from "@angular/common/http";
 import { provideRouter } from "@angular/router";
 
 import { provideZoneChangeDetection } from '@angular/core';
@@ -15,7 +15,7 @@ describe('AppComponent', () => {
         getTranslocoTestingModule()
       ],
       providers: [
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideRouter([]),
         provideZoneChangeDetection()
       ]

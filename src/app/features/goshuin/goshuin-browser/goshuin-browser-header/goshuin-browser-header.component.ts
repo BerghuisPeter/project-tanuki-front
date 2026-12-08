@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { GoshuinBrowserService } from "../goshuin-browser.service";
 import { APP_PATHS } from "../../../../shared/models/app-paths.model";
 import { MatOption } from "@angular/material/core";
@@ -29,6 +29,7 @@ import { MatButton } from "@angular/material/button";
     MatButton
   ],
   templateUrl: './goshuin-browser-header.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './goshuin-browser-header.component.scss',
 })
 export class GoshuinBrowserHeaderComponent {

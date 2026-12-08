@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, inject, OnDestroy } from '@angular/core';
+import { AfterViewInit, Component, inject, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { getVersion, LngLatBounds, LngLatLike, Map, NavigationControl, setWorkerUrl } from 'maplibre-gl';
 import { AppConfigService } from 'src/app/core/services/app-config.service';
 
@@ -7,6 +7,7 @@ import { AppConfigService } from 'src/app/core/services/app-config.service';
   standalone: true,
   imports: [],
   templateUrl: './goshuin-map.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './goshuin-map.component.scss',
 })
 export class GoshuinMapComponent implements AfterViewInit, OnDestroy {

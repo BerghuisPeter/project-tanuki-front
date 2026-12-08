@@ -68,9 +68,9 @@
                       class="text-[10px] font-bold uppercase tracking-wider text-gray-400 select-none leading-none">{{ t('goshuin.enrichment.goshuin') }}</span>
                     <mat-icon
                       [class.animate-spin]="goshuin.enrichment?.status === EnrichmentStatus.Processing || goshuin.enrichment?.status === EnrichmentStatus.Pending"
-                      [class]="getEnrichmentColorClass(goshuin.enrichment?.status)"
+                      [class]="getEnrichmentColorClass($safeNavigationMigration(goshuin.enrichment?.status))"
                       class="flex items-center justify-center !w-4 !h-4 !text-base !leading-none">
-                      {{ getEnrichmentIcon(goshuin.enrichment?.status, 'goshuin') }}
+                      {{ getEnrichmentIcon($safeNavigationMigration(goshuin.enrichment?.status), 'goshuin') }}
                     </mat-icon>
                   </div>
                 }
@@ -81,9 +81,9 @@
                       class="text-[10px] font-bold uppercase tracking-wider text-gray-400 select-none leading-none">{{ t('goshuin.enrichment.temple') }}</span>
                     <mat-icon
                       [class.animate-spin]="goshuin.temple.enrichment?.status === EnrichmentStatus.Processing || goshuin.temple.enrichment?.status === EnrichmentStatus.Pending"
-                      [class]="getEnrichmentColorClass(goshuin.temple.enrichment?.status)"
+                      [class]="getEnrichmentColorClass($safeNavigationMigration(goshuin.temple.enrichment?.status))"
                       class="flex items-center justify-center !w-4 !h-4 !text-base !leading-none">
-                      {{ getEnrichmentIcon(goshuin.temple.enrichment?.status, 'temple') }}
+                      {{ getEnrichmentIcon($safeNavigationMigration(goshuin.temple.enrichment?.status), 'temple') }}
                     </mat-icon>
                   </div>
                 }
