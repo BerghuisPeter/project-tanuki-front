@@ -9,7 +9,7 @@
         <app-image-selection
           (filesChanged)="onAvatarFilesChanged($event)"
           (removeRequested)="removeAvatar()"
-          [currentImageUrl]="profileForm.get('avatarUrl')?.value"
+          [currentImageUrl]="$safeNavigationMigration(profileForm.get('avatarUrl')?.value)"
           [disabled]="isUploading() || isSaving()"
           [hint]="t('profile.text.uploadLimits')"
           [label]="t('profile.button.uploadAvatar')"

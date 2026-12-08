@@ -4,7 +4,7 @@ import { HeaderComponent } from './header.component';
 import { MatToolbarModule } from "@angular/material/toolbar";
 import { MatButtonModule } from "@angular/material/button";
 import { MatIconModule } from "@angular/material/icon";
-import { provideHttpClient } from "@angular/common/http";
+import { provideHttpClient, withXhr } from "@angular/common/http";
 import { provideZoneChangeDetection } from '@angular/core';
 import { provideRouter } from "@angular/router";
 import { getTranslocoTestingModule } from '../../../testing/transloco-testing';
@@ -22,7 +22,7 @@ describe('HeaderComponent', () => {
         MatIconModule,
         getTranslocoTestingModule()],
       providers: [
-        provideHttpClient(),
+        provideHttpClient(withXhr()),
         provideRouter([]),
         provideZoneChangeDetection()
       ]

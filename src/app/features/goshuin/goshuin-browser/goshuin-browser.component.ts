@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { MatInputModule } from '@angular/material/input';
 import { MatDivider } from '@angular/material/list';
@@ -24,6 +24,7 @@ import { GoshuinBrowserHeaderComponent } from "./goshuin-browser-header/goshuin-
   ],
   providers: [GoshuinBrowserService],
   templateUrl: './goshuin-browser.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './goshuin-browser.component.scss',
 })
 export class GoshuinBrowserComponent {

@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import {
   MatAccordion,
@@ -27,6 +27,7 @@ import { NamedChipListFilterComponent } from "./named-chip-list-filter/named-chi
     TranslocoDirective
   ],
   templateUrl: './goshuin-filter-panel.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './goshuin-filter-panel.component.scss'
 })
 export class GoshuinFilterPanelComponent {

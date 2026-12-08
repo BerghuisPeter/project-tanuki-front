@@ -1,4 +1,4 @@
-import { Component, effect, ElementRef, inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, effect, ElementRef, inject, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Message } from "../../shared/models/message.model";
 import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
 import { ChatService } from "../../shared/services/chat.service";
@@ -28,6 +28,7 @@ import { TranslocoModule } from '@jsverse/transloco';
     }
   ],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     CommonModule,
     ReactiveFormsModule,

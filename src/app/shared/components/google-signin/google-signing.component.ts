@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy, signal } from '@angular/core';
+import { Component, inject, OnDestroy, signal, ChangeDetectionStrategy } from '@angular/core';
 import { AppConfigService } from "../../../core/services/app-config.service";
 import { AuthService } from "../../../core/services/auth.service";
 import { MatSnackBar, MatSnackBarModule } from "@angular/material/snack-bar";
@@ -11,6 +11,7 @@ import { Subscription } from "rxjs";
   selector: 'app-google-signin',
   standalone: true,
   imports: [MatSnackBarModule, MatIconButton],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button (click)="onGoogleLoginClick()" [disabled]="isDisabled()" type="button" matIconButton>
       <svg height="18" viewBox="0 0 48 48" width="18" xmlns="http://www.w3.org/2000/svg">

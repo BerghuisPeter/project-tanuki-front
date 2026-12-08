@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   AbstractControl,
@@ -39,6 +39,7 @@ import { LanguageService } from "../../core/services/language.service";
     TranslocoModule
   ],
   styleUrls: ['./authentication.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './authentication.component.html',
 })
 export class AuthenticationComponent {
