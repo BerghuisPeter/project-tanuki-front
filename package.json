@@ -41,6 +41,24 @@
     },
     "engine.io-client": {
       "ws": "^8.23.0"
+    },
+    "@openapitools/openapi-generator-cli": {
+      "glob": "^14.0.6"
+    },
+    "@npmcli/package-json": {
+      "glob": "^14.0.6"
+    },
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "^11.0.8"
+    },
+    "cacache": {
+      "glob": "^14.0.6"
+    },
+    "ignore-walk": {
+      "minimatch": "^11.0.8"
+    },
+    "@tufjs/models": {
+      "minimatch": "^11.0.8"
     }
   },
   "optionalDependencies": {
