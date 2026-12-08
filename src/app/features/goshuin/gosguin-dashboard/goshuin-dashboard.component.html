@@ -1,0 +1,148 @@
+<ng-container *transloco="let t">
+  <div class="p-3">
+    <!-- Header -->
+    <header class="mb-6 flex justify-between items-center">
+      <button [routerLink]="browserPath" aria-label="Back to goshuin browser" mat-icon-button>
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h1 class="text-2xl font-bold">{{ t('goshuin.dashboard.title') }}</h1>
+      <button [routerLink]="addPath" aria-label="Add Goshuin" color="primary" mat-mini-fab>
+        <mat-icon>add</mat-icon>
+      </button>
+    </header>
+
+    <!-- Filters -->
+    <div class="mb-4 flex flex-col md:flex-row md:items-center gap-1 md:gap-4">
+      <span
+        class="text-xs text-gray-500 uppercase font-bold tracking-wider whitespace-nowrap">{{ t('goshuin.enrichment.statusFilter') }}</span>
+      <mat-chip-listbox (change)="onStatusChange($event)" class="grow status-chips" multiple>
+        @for (status of allStatuses; track status) {
+          <mat-chip-option [selected]="service.selectedStatuses().includes(status)" [value]="status">
+            {{ t('goshuin.enrichment.' + status.toLowerCase()) }}
+          </mat-chip-option>
+        }
+      </mat-chip-listbox>
+    </div>
+
+    <!-- Goshuin List -->
+    <div class="flex flex-col gap-3">
+      @if (service.isLoadingQuery()) {
+        @for (i of [1, 2, 3, 4, 5]; track i) {
+          <div class="animate-pulse flex flex-row h-28 bg-gray-100 rounded-lg overflow-hidden">
+            <div class="w-28 h-28 bg-gray-200"></div>
+            <div class="flex-grow p-3 flex flex-col justify-center gap-2">
+              <div class="h-5 bg-gray-200 rounded w-3/4"></div>
+              <div class="h-4 bg-gray-200 rounded w-1/2"></div>
+              <div class="h-3 bg-gray-200 rounded w-2/3"></div>
+            </div>
+          </div>
+        }
+      } @else {
+        @for (goshuin of goshuins(); track goshuin.id) {
+          <mat-card class="overflow-hidden hover:shadow-md transition-shadow duration-300 !flex-row h-28">
+            <!-- Image section -->
+            <div class="w-28 h-28 flex-shrink-0 bg-gray-200 relative">
+              @if (goshuin.images && goshuin.images.length > 0) {
+                <app-lazy-loaded-img [alt]="getTempleName(goshuin)"
+                                     [imageUrl]="goshuin.images[0].url"
+                                     class="w-full h-full object-cover"/>
+              } @else {
+                <div class="w-full h-full flex flex-col items-center justify-center text-gray-400">
+                  <mat-icon class="text-2xl">image_not_supported</mat-icon>
+                </div>
+              }
+              <div class="absolute bottom-1 right-1">
+            <span class="bg-white/90 text-gray-700 text-[10px] px-1.5 py-0.5 rounded font-bold uppercase shadow-sm">
+              {{ goshuin.format }}
+            </span>
+              </div>
+            </div>
+
+            <!-- Content section -->
+            <div class="flex-grow p-3 flex flex-col gap-0.5 justify-center min-w-0">
+              <div class="flex gap-3 mb-0.5 shrink-0">
+                @if (goshuin.enrichment?.status) {
+                  <div [title]="goshuin.enrichment?.status === EnrichmentStatus.Failed ? (goshuin.enrichment?.error || t('goshuin.enrichment.failedMessage')) : (goshuin.enrichment?.status === EnrichmentStatus.Complete ? t('goshuin.enrichment.goshuinComplete') : t('goshuin.enrichment.goshuinProcessing'))"
+                       class="flex items-center gap-1">
+                    <span
+                      class="text-[10px] font-bold uppercase tracking-wider text-gray-400 select-none leading-none">{{ t('goshuin.enrichment.goshuin') }}</span>
+                    <mat-icon
+                      [class.animate-spin]="goshuin.enrichment?.status === EnrichmentStatus.Processing || goshuin.enrichment?.status === EnrichmentStatus.Pending"
+                      [class]="getEnrichmentColorClass(goshuin.enrichment?.status)"
+                      class="flex items-center justify-center !w-4 !h-4 !text-base !leading-none">
+                      {{ getEnrichmentIcon(goshuin.enrichment?.status, 'goshuin') }}
+                    </mat-icon>
+                  </div>
+                }
+                @if (goshuin.temple.enrichment?.status) {
+                  <div [title]="goshuin.temple.enrichment?.status === EnrichmentStatus.Failed ? t('goshuin.enrichment.failedMessage') : (goshuin.temple.enrichment?.status === EnrichmentStatus.Complete ? t('goshuin.enrichment.templeComplete') : t('goshuin.enrichment.templeProcessing'))"
+                       class="flex items-center gap-1">
+                    <span
+                      class="text-[10px] font-bold uppercase tracking-wider text-gray-400 select-none leading-none">{{ t('goshuin.enrichment.temple') }}</span>
+                    <mat-icon
+                      [class.animate-spin]="goshuin.temple.enrichment?.status === EnrichmentStatus.Processing || goshuin.temple.enrichment?.status === EnrichmentStatus.Pending"
+                      [class]="getEnrichmentColorClass(goshuin.temple.enrichment?.status)"
+                      class="flex items-center justify-center !w-4 !h-4 !text-base !leading-none">
+                      {{ getEnrichmentIcon(goshuin.temple.enrichment?.status, 'temple') }}
+                    </mat-icon>
+                  </div>
+                }
+              </div>
+
+              <div class="text-base font-bold truncate">
+                {{ getTempleName(goshuin) }}
+              </div>
+
+              <div class="flex items-center text-gray-500 text-sm">
+                <mat-icon class="mr-1 !w-4 !h-4 !text-base !leading-4">
+                  calendar_today
+                </mat-icon>
+                {{ goshuin.createdAt | date:'dd-MM-yyyy' }}
+              </div>
+
+              <div class="flex items-center text-gray-500 text-sm">
+                <mat-icon class="mr-1 !w-4 !h-4 !text-base !leading-4">
+                  location_on
+                </mat-icon>
+                {{ getTempleLocation(goshuin) }}
+              </div>
+            </div>
+
+            <!-- Actions section -->
+            <div class="flex items-center pr-2">
+              <button aria-label="View Details" color="primary" mat-icon-button>
+                <mat-icon>chevron_right</mat-icon>
+              </button>
+            </div>
+          </mat-card>
+        } @empty {
+          <p class="text-center py-12 text-gray-500">{{ t('goshuin.list.noResults') }}</p>
+        }
+
+        <!-- Append skeletons below for infinite scroll pages -->
+        @if (service.isLoadingMore()) {
+          @for (i of [1, 2, 3]; track i) {
+            <div class="animate-pulse flex flex-row h-28 bg-gray-50 rounded-lg overflow-hidden opacity-60">
+              <div class="w-28 h-28 bg-gray-100"></div>
+              <div class="flex-grow p-3 flex flex-col justify-center gap-2">
+                <div class="h-5 bg-gray-100 rounded w-3/4"></div>
+                <div class="h-4 bg-gray-100 rounded w-1/2"></div>
+                <div class="h-3 bg-gray-100 rounded w-2/3"></div>
+              </div>
+            </div>
+          }
+        }
+      }
+    </div>
+
+    @if (!service.isLoadingQuery() && !service.hasMore() && goshuins().length > 0) {
+      <div class="flex items-center gap-3 my-4 text-sm text-gray-400">
+        <hr class="flex-1 border-t-2 border-red-800"/>
+        <span>{{ t('end') }}</span>
+        <hr class="flex-1 border-t-2 border-red-800"/>
+      </div>
+    }
+
+    <div #sentinel class="h-1"></div>
+  </div>
+</ng-container>

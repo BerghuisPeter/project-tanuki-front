@@ -1,0 +1,179 @@
+<div class="p-3">
+  <!-- Header -->
+  <header class="mb-6 flex items-center">
+    <button [routerLink]="dashboardPath" aria-label="Back to dashboard" mat-icon-button>
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1 class="ml-2 text-2xl font-bold">Add Goshuin</h1>
+  </header>
+
+  <mat-stepper #stepper [linear]="true" class="bg-white rounded-xl shadow-sm overflow-hidden" orientation="vertical">
+    <!-- Step 1: Temple Info -->
+    <mat-step [stepControl]="templeFormGroup">
+      <ng-template matStepLabel>Temple Info</ng-template>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 py-4">
+        <form [formGroup]="templeFormGroup" class="flex flex-col gap-4">
+          <app-debounced-search-field
+            [debounceMs]="searchDebounceTime"
+            [label]="'Temple Name'"
+            [placeholder]="'e.g. Meiji Jingu'"
+            formControlName="templeName"
+          >
+            @if (templeFormGroup.get('templeName')?.hasError('required')) {
+              <mat-error>Temple name is required</mat-error>
+            }
+          </app-debounced-search-field>
+
+          <app-debounced-search-field
+            [debounceMs]="300"
+            [label]="'City'"
+            [placeholder]="'e.g. Tokyo'"
+            formControlName="city"
+          >
+            @if (templeFormGroup.get('city')?.hasError('required')) {
+              <mat-error>City is required for new temples</mat-error>
+            }
+          </app-debounced-search-field>
+
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label>Affiliation</mat-label>
+            <mat-select formControlName="affiliationType">
+              <mat-option [value]="undefined">Unspecified</mat-option>
+              @for (type of affiliationTypes; track type) {
+                <mat-option [value]="type">{{ type | titlecase }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          @if (templeFormGroup.hasError('templeRequired') &&
+          templeFormGroup.touched) {
+            <mat-error>
+              Select an existing temple or provide its information.
+            </mat-error>
+          }
+        </form>
+
+        <div class="flex flex-col gap-4 md:border-l md:pl-8 border-gray-100">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-medium flex items-center gap-2">
+              <mat-icon>search</mat-icon>
+              Search Results
+            </h3>
+            @if (isSearching()) {
+              <mat-icon class="animate-spin text-gray-400">sync</mat-icon>
+            }
+          </div>
+          <div class="flex flex-col gap-3 overflow-y-auto h-100 pr-2">
+            @for (temple of filteredTemples(); track temple.id) {
+              <app-goshuin-temple-list-item
+                (click)="toggleTempleSelect(temple)"
+                [currentLocale]="currentLocale()"
+                [isSelected]="templeFormGroup.get('selectedTemple')?.value?.id === temple.id"
+                [temple]="temple"
+              />
+            } @empty {
+              <div
+                class="flex flex-col items-center justify-center gap-2 h-full p-2 text-gray-400 rounded-xl border-2 border-dashed border-gray-100">
+                <p class="text-center px-4">Search for a temple by name to find matches in our database</p>
+                <div
+                  class="bg-blue-50 p-4 rounded-lg text-sm text-blue-700 flex flex-col md:flex-row items-center gap-2">
+                  <mat-icon class="!text-blue-500">info</mat-icon>
+                  <span
+                    class="text-center">Temple not found in our database? Please provide the city so we can add it.</span>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+        <div class="flex justify-end mt-2 md:col-2">
+          <button [disabled]="templeFormGroup.invalid" color="primary" mat-flat-button matStepperNext>Next</button>
+        </div>
+      </div>
+    </mat-step>
+
+    <!-- Step 2: Goshuin Details -->
+    <mat-step [stepControl]="detailsFormGroup">
+      <ng-template matStepLabel>Goshuin Details</ng-template>
+      <form [formGroup]="detailsFormGroup" class="flex flex-col gap-4 py-4">
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Format</mat-label>
+          <mat-select formControlName="format">
+            @for (format of goshuinFormats; track format) {
+              <mat-option [value]="format">{{ format | titlecase }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Pages</mat-label>
+          <input formControlName="pages" matInput min="1" required type="number">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Title</mat-label>
+          <input formControlName="label" matInput type="text">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Description</mat-label>
+          <textarea formControlName="description" matInput placeholder="Add some notes..." rows="3"></textarea>
+        </mat-form-field>
+
+        <div class="flex justify-between mt-2">
+          <button mat-stroked-button matStepperPrevious>Back</button>
+          <button color="primary" mat-flat-button matStepperNext>Next</button>
+        </div>
+      </form>
+    </mat-step>
+
+    <!-- Step 3: Images & Review -->
+    <mat-step [stepControl]="imageFormGroup">
+      <ng-template matStepLabel>Image & Submit</ng-template>
+      <form [formGroup]="imageFormGroup" class="flex flex-col gap-4 py-4">
+        <app-image-selection
+          (filesChanged)="onGoshuinImagesChanged($event)"
+          [disabled]="isSubmitting() || isUploadingImages()"
+          [loading]="isUploadingImages()"
+          [maxImages]="1"
+          hint="Upload 1 image"
+          imageVisualization="rounded"
+          label="Goshuin Images"
+          imageSize="xl"
+        />
+
+        @if (imageFormGroup.get('imageUrls')?.hasError('arrayMinLength') && imageFormGroup.touched) {
+          <mat-error>At least one image is required.</mat-error>
+        }
+
+        <div class="mt-4 p-4 bg-primary/5 rounded-lg border border-primary/10">
+          <h3 class="font-bold text-gray-800 mb-2">Summary</h3>
+          <p class="text-sm text-gray-600"><span
+            class="font-semibold">Temple:</span> {{ templeFormGroup.get('templeName')?.value }}</p>
+          @if (templeFormGroup.get('city')?.value) {
+            <p class="text-sm text-gray-600"><span
+              class="font-semibold">City:</span> {{ templeFormGroup.get('city')?.value }}</p>
+          }
+          <p class="text-sm text-gray-600"><span
+            class="font-semibold">Format:</span> {{ detailsFormGroup.get('format')?.value }}</p>
+        </div>
+
+        <div class="flex justify-between mt-4">
+          <button [disabled]="isSubmitting()" mat-stroked-button matStepperPrevious>Back</button>
+          <button (click)="onSubmit()"
+                  [disabled]="isSubmitting() || isUploadingImages() || !templeFormGroup.valid || !detailsFormGroup.valid || !imageFormGroup.valid"
+                  color="primary"
+                  mat-flat-button>
+            @if (isSubmitting()) {
+              <mat-icon class="animate-spin">sync</mat-icon>
+            }
+            @if (isSubmitting()) {
+              Submitting...
+            } @else {
+              Add Goshuin
+            }
+          </button>
+        </div>
+      </form>
+    </mat-step>
+  </mat-stepper>
+</div>

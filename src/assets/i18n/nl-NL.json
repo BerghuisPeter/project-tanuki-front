@@ -2,6 +2,10 @@
   "header": {
     "appTitle": "Project Tanuki"
   },
+  "common": {
+    "loading": "Laden...",
+    "loadingSubText": "De wasberen rennen zo hard als ze kunnen."
+  },
   "auth": {
     "title": {
       "login": "Inloggen",
@@ -34,7 +38,8 @@
       "gotoLogin": "Heb je al een account? Log in"
     },
     "text": {
-      "or": "OF"
+      "or": "OF",
+      "end": "Einde resultaten"
     }
   },
   "globalChat": {
@@ -54,7 +59,8 @@
   },
   "home": {
     "navigation": {
-      "globalChat": "Globale chat"
+      "globalChat": "Globale chat",
+      "goshuin": "Goshuin"
     }
   },
   "profile": {
@@ -103,5 +109,71 @@
     "backHome": "Terug naar het hoofdmenu",
     "footer": "Het lijkt erop dat deze pagina ook verdwenen is.",
     "imageAlt": "Wasbeer die er schuldig uitziet"
+  },
+  "goshuin": {
+    "browse": {
+      "goToMap": "Ga naar de kaart",
+      "locationRequired": "Locatie vereist",
+      "locationMessage": "Zoeken op nabijheid vereist toegang tot je locatie.",
+      "locationDenied": "Locatietoegang geblokkeerd",
+      "locationDeniedMessage": "We kunnen geen resultaten in de buurt tonen omdat de toegang tot je locatie is geweigerd. Schakel dit in via de browserinstellingen.",
+      "locationError": "Locatie niet beschikbaar",
+      "locationErrorMessage": "We konden je locatie op dit moment niet ophalen. Probeer het opnieuw.",
+      "tryAgain": "Opnieuw proberen"
+    },
+    "filter": {
+      "title": "{count, plural, =0 {filters} one {1 filter} other {{count} filters}}",
+      "affiliation": "Affiliatie",
+      "shinto": "Schrijn",
+      "buddhist": "Tempel",
+      "format": "Goshuin type",
+      "written": "Geschreven in boek",
+      "paper": "Papieren vel",
+      "cut": "Vormgesneden vel",
+      "other": "Ander",
+      "layoutLength": "Lay-out lengte",
+      "onePage": "1 Pagina",
+      "twoPages": "2 Pagina's",
+      "threePages": "3 Pagina's",
+      "fourPages": "4 Pagina's",
+      "pagesCount": "{count} {count, plural, one {Pagina} other {Pagina's}}"
+    },
+    "search": {
+      "label": "Zoeken",
+      "placeholder": "Op tempel, stad..."
+    },
+    "sort": {
+      "label": "Sorteren op",
+      "newest": "Nieuwste",
+      "comments": "Reacties",
+      "proximity": "Nabijheid"
+    },
+    "list": {
+      "noResults": "Geen resultaten gevonden",
+      "unknownCreator": "Onbekende maker",
+      "imageAlt": "Goshuin",
+      "avatarAlt": "Avatar"
+    },
+    "map": {
+      "loading": "Kaart laden...",
+      "attribution": "© OpenStreetMap-auteurs"
+    },
+    "dashboard": {
+      "title": "Mijn Goshuins"
+    },
+    "enrichment": {
+      "pending": "In afwachting",
+      "processing": "Verwerken",
+      "complete": "Voltooid",
+      "failed": "Mislukt",
+      "goshuin": "Goshuin",
+      "temple": "Tempel",
+      "goshuinProcessing": "Goshuin verrijken...",
+      "templeProcessing": "Tempelgegevens verrijken...",
+      "goshuinComplete": "Goshuin verrijking voltooid",
+      "templeComplete": "Tempel verrijking voltooid",
+      "failedMessage": "Verrijking mislukt",
+      "statusFilter": "Filteren op status"
+    }
   }
 }

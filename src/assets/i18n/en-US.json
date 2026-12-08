@@ -2,6 +2,10 @@
   "header": {
     "appTitle": "Project Tanuki"
   },
+  "common": {
+    "loading": "Loading...",
+    "loadingSubText": "The racoons are going going as fast as they can."
+  },
   "auth": {
     "title": {
       "login": "Login",
@@ -34,7 +38,8 @@
       "gotoLogin": "Already have an account? Login"
     },
     "text": {
-      "or": "OR"
+      "or": "OR",
+      "end": "End of results"
     }
   },
   "globalChat": {
@@ -54,7 +59,8 @@
   },
   "home": {
     "navigation": {
-      "globalChat": "Global Chat"
+      "globalChat": "Global Chat",
+      "goshuin": "Goshuin"
     }
   },
   "profile": {
@@ -110,6 +116,73 @@
     "backHome": "Main menu is here!",
     "footer": "Looks like this page went missing too.",
     "imageAlt": "Raccoon looking guilty"
-  }
+  },
+  "goshuin": {
+    "browse": {
+      "goToMap": "Go to map",
+      "goToDashboard": "Go to dashboard",
+      "locationRequired": "Location Required",
+      "locationMessage": "Searching by proximity requires access to your location.",
+      "locationDenied": "Location Access Blocked",
+      "locationDeniedMessage": "We can't show nearby results because location access was denied. Please enable it in your browser settings.",
+      "locationError": "Location Unavailable",
+      "locationErrorMessage": "We couldn't get your location right now. Please try again.",
+      "tryAgain": "Try Again"
+    },
+    "filter": {
+      "title": "{count, plural, =0 {filters} one {1 filter} other {{count} filters}}",
+      "affiliation": "Affiliation",
+      "shinto": "Shrine",
+      "buddhist": "Temple",
+      "format": "Goshuin type",
+      "written": "Written in Book",
+      "paper": "Paper sheet",
+      "cut": "Cut sheet",
+      "other": "Other",
+      "layoutLength": "Layout Length",
+      "onePage": "1 Page",
+      "twoPages": "2 Pages",
+      "threePages": "3 Pages",
+      "fourPages": "4 Pages",
+      "pagesCount": "{count} {count, plural, one {Page} other {Pages}}"
+    },
+    "search": {
+      "label": "Search",
+      "placeholder": "By temple, city..."
+    },
+    "sort": {
+      "label": "Sort by",
+      "newest": "Newest",
+      "comments": "Comments",
+      "proximity": "Proximity"
+    },
+    "list": {
+      "noResults": "No results found",
+      "unknownCreator": "Unknown Creator",
+      "imageAlt": "Goshuin",
+      "avatarAlt": "Avatar"
+    },
+    "map": {
+      "loading": "Loading map...",
+      "attribution": "© OpenStreetMap contributors"
+    },
+    "dashboard": {
+      "title": "My Goshuins"
+    },
+    "enrichment": {
+      "pending": "Pending",
+      "processing": "Processing",
+      "complete": "Complete",
+      "failed": "Failed",
+      "goshuin": "Goshuin",
+      "temple": "Temple",
+      "goshuinProcessing": "Enriching goshuin...",
+      "templeProcessing": "Enriching temple details...",
+      "goshuinComplete": "Goshuin enrichment complete",
+      "templeComplete": "Temple enrichment complete",
+      "failedMessage": "Enrichment failed",
+      "statusFilter": "Filter by status"
+    }
+  },
+  "end": "End of results"
 }
-

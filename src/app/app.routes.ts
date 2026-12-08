@@ -25,6 +25,42 @@ export const routes: Routes = [
     loadComponent: () => import('./features/profile/profile.component').then(m => m.ProfileComponent)
   },
   {
+    path: APP_PATHS.GOSHUIN,
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        redirectTo: APP_PATHS.GOSHUIN_BROWSE
+      },
+      {
+        path: APP_PATHS.GOSHUIN_BROWSE,
+        loadComponent: () =>
+          import('./features/goshuin/goshuin-browser/goshuin-browser.component')
+            .then(m => m.GoshuinBrowserComponent)
+      },
+      {
+        path: APP_PATHS.GOSHUIN_MAP,
+        loadComponent: () =>
+          import('./features/goshuin/goshuin-map/goshuin-map.component')
+            .then(m => m.GoshuinMapComponent)
+      },
+      {
+        path: APP_PATHS.GOSHUIN_DASHBOARD,
+        canActivate: [authGuard],
+        loadComponent: () =>
+          import('./features/goshuin/gosguin-dashboard/goshuin-dashboard.component')
+            .then(m => m.GoshuinDashboardComponent)
+      },
+      {
+        path: APP_PATHS.GOSHUIN_DASHBOARD + '/' + APP_PATHS.GOSHUIN_DASHBOARD_ADD,
+        canActivate: [authGuard],
+        loadComponent: () =>
+          import('./features/goshuin/goshuin-add/goshuin-add.component')
+            .then(m => m.GoshuinAddComponent)
+      }
+    ]
+  },
+  {
     path: '**',
     component: PageNotFoundComponent
   }

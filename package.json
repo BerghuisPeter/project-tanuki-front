@@ -5,59 +5,96 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "start:gcp-dev": "ng serve --configuration gcp-dev",
+    "start-with-defer-active": "ng serve --no-hmr",
     "build": "ng build",
-    "watch": "ng build --watch --configuration development",
+    "watch": "ng build --watch --configuration local",
     "test": "npm run test:headless",
     "test:headless": "ng test --karma-config=karma.conf.js --browsers=ChromeHeadless --watch=false --code-coverage",
     "socket-server": "node socket-server/app.js",
     "lint": "ng lint",
     "generate:api:auth:local": "openapi-generator-cli generate -i C:/Users/peter/IdeaProjects/project-tanuki-back/services/auth-service/openapi.yaml -g typescript-angular -o src/openApi/auth --additional-properties=serviceSuffix=AuthService,apiModulePrefix=Auth",
     "generate:api:profile:local": "openapi-generator-cli generate -i C:/Users/peter/IdeaProjects/project-tanuki-back/services/profile-service/openapi.yaml -g typescript-angular -o src/openApi/profile --additional-properties=serviceSuffix=ProfileService,apiModulePrefix=profile",
+    "generate:api:goshuin:local": "openapi-generator-cli generate -i C:/Users/peter/IdeaProjects/project-tanuki-back/services/goshuin-service/openapi.yaml -g typescript-angular -o src/openApi/goshuin --additional-properties=serviceSuffix=GoshuinService,apiModulePrefix=goshuin",
     "generate:api:auth:dev": "openapi-generator-cli generate -i https://raw.githubusercontent.com/BerghuisPeter/project-tanuki-back/refs/heads/develop/services/auth-service/openapi.yaml -g typescript-angular -o src/openApi/auth --additional-properties=serviceSuffix=AuthService,apiModulePrefix=Auth",
     "generate:api:profile:dev": "openapi-generator-cli generate -i https://raw.githubusercontent.com/BerghuisPeter/project-tanuki-back/refs/heads/develop/services/profile-service/openapi.yaml -g typescript-angular -o src/openApi/profile --additional-properties=serviceSuffix=ProfileService,apiModulePrefix=Profile",
+    "generate:api:goshuin:dev": "openapi-generator-cli generate -i https://raw.githubusercontent.com/BerghuisPeter/project-tanuki-back/refs/heads/develop/services/goshuin-service/openapi.yaml -g typescript-angular -o src/openApi/goshuin --additional-properties=serviceSuffix=GoshuinService,apiModulePrefix=goshuin",
     "generate:api:auth:prod": "openapi-generator-cli generate -i https://raw.githubusercontent.com/BerghuisPeter/project-tanuki-back/refs/heads/develop/services/auth-service/openapi.yaml -g typescript-angular -o src/openApi/auth --additional-properties=serviceSuffix=AuthService,apiModulePrefix=Auth",
     "generate:api:profile:prod": "openapi-generator-cli generate -i https://raw.githubusercontent.com/BerghuisPeter/project-tanuki-back/refs/heads/develop/services/profile-service/openapi.yaml -g typescript-angular -o src/openApi/profile --additional-properties=serviceSuffix=ProfileService,apiModulePrefix=Profile",
-    "generate:api": "npm run generate:api:auth:dev && npm run generate:api:profile:dev",
-    "generate:api:prod": "npm run generate:api:auth:prod && npm run generate:api:profile:prod",
+    "generate:api:goshuin:prod": "openapi-generator-cli generate -i https://raw.githubusercontent.com/BerghuisPeter/project-tanuki-back/refs/heads/develop/services/goshuin-service/openapi.yaml -g typescript-angular -o src/openApi/goshuin --additional-properties=serviceSuffix=GoshuinService,apiModulePrefix=goshuin",
+    "generate:api:local": "npm run generate:api:auth:local && npm run generate:api:profile:local && npm run generate:api:goshuin:local",
+    "generate:api": "npm run generate:api:auth:dev && npm run generate:api:profile:dev && npm run generate:api:goshuin:dev",
+    "generate:api:prod": "npm run generate:api:auth:prod && npm run generate:api:profile:prod && npm run generate:api:goshuin:prod",
     "lint:report": "eslint src --format json -o eslint-report.json",
     "sonar": "npm run test:headless && npm run lint:report && cross-env sonar-scanner -Dsonar.login=$SONAR_TOKEN"
   },
   "private": true,
   "overrides": {
-    "lightningcss": "1.32.0"
+    "lightningcss": "1.32.0",
+    "get-uri": {
+      "basic-ftp": "^6.2.6"
+    },
+    "sonarqube-scanner": {
+      "adm-zip": "^0.6.1",
+      "axios": "^1.21.0",
+      "node-forge": "^1.4.3"
+    },
+    "engine.io-client": {
+      "ws": "^8.23.0"
+    },
+    "@openapitools/openapi-generator-cli": {
+      "glob": "^14.0.6"
+    },
+    "@npmcli/package-json": {
+      "glob": "^14.0.6"
+    },
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "^11.0.8"
+    },
+    "cacache": {
+      "glob": "^14.0.6"
+    },
+    "ignore-walk": {
+      "minimatch": "^11.0.8"
+    },
+    "@tufjs/models": {
+      "minimatch": "^11.0.8"
+    }
   },
   "optionalDependencies": {
     "lightningcss-linux-x64-gnu": "1.32.0"
   },
   "dependencies": {
-    "@angular/animations": "^21.1.3",
+    "@angular/animations": "^21.2.26",
     "@angular/cdk": "^21.1.3",
-    "@angular/common": "^21.1.3",
-    "@angular/compiler": "^21.1.3",
-    "@angular/core": "^21.1.3",
-    "@angular/forms": "^21.1.3",
+    "@angular/common": "^21.2.26",
+    "@angular/compiler": "^21.2.26",
+    "@angular/core": "^21.2.26",
+    "@angular/forms": "^21.2.26",
     "@angular/material": "^21.1.3",
-    "@angular/platform-browser": "^21.1.3",
-    "@angular/platform-browser-dynamic": "^21.1.3",
-    "@angular/router": "^21.1.3",
+    "@angular/platform-browser": "^21.2.26",
+    "@angular/platform-browser-dynamic": "^21.2.26",
+    "@angular/router": "^21.2.26",
     "@tailwindcss/postcss": "^4.1.18",
     "@types/uuid": "^9.0.1",
+    "maplibre-gl": "^6.16.0",
     "rxjs": "~7.8.1",
-    "socket.io-client": "^4.8.3",
+    "socket.io-client": "^4.8.4",
     "tslib": "^2.5.3",
     "uuid": "^13.0.0",
     "zone.js": "~0.15.1"
   },
   "devDependencies": {
-    "@angular-eslint/builder": "18.4.3",
-    "@angular-eslint/eslint-plugin": "18.4.3",
-    "@angular-eslint/eslint-plugin-template": "18.4.3",
+    "@angular-eslint/builder": "21.4.0",
+    "@angular-eslint/eslint-plugin": "21.4.0",
+    "@angular-eslint/eslint-plugin-template": "21.4.0",
     "@angular-eslint/schematics": "^21.2.0",
-    "@angular-eslint/template-parser": "18.4.3",
+    "@angular-eslint/template-parser": "21.4.0",
     "@angular/build": "^21.1.3",
-    "@angular/cli": "~21.1.3",
-    "@angular/compiler-cli": "^21.1.3",
+    "@angular/cli": "~21.2.29",
+    "@angular/compiler-cli": "^21.2.26",
     "@jsverse/transloco": "^8.3.0",
+    "@jsverse/transloco-messageformat": "^8.4.0",
     "@openapitools/openapi-generator-cli": "^2.28.3",
     "@types/google.accounts": "^0.0.18",
     "@types/jasmine": "~4.3.0",
@@ -65,14 +102,14 @@
     "@typescript-eslint/parser": "^8.55.0",
     "autoprefixer": "^10.4.14",
     "cross-env": "^7.0.3",
-    "eslint": "9.26.0",
+    "eslint": "9.39.5",
     "jasmine-core": "~4.5.0",
     "karma": "~6.4.0",
     "karma-chrome-launcher": "~3.1.0",
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "^2.1.0",
-    "postcss": "^8.5.6",
+    "postcss": "^8.5.32",
     "sonarqube-scanner": "^4.3.0",
     "tailwindcss": "^4.0.0",
     "typescript": "~5.9.3"

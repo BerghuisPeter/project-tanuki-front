@@ -2,6 +2,10 @@
   "header": {
     "appTitle": "Project Tanuki"
   },
+  "common": {
+    "loading": "読み込み中...",
+    "loadingSubText": "アライグマたちはできる限りの速さで走っている。"
+  },
   "auth": {
     "title": {
       "login": "ログイン",
@@ -34,7 +38,8 @@
       "gotoLogin": "既にアカウントをお持ちですか？ログイン"
     },
     "text": {
-      "or": "または"
+      "or": "または",
+      "end": "結果の最後"
     }
   },
   "globalChat": {
@@ -54,7 +59,8 @@
   },
   "home": {
     "navigation": {
-      "globalChat": "グローバルチャット"
+      "globalChat": "グローバルチャット",
+      "goshuin": "御朱印"
     }
   },
   "profile": {
@@ -110,5 +116,72 @@
     "backHome": "メインメニューに戻る",
     "footer": "このページもどこかへ消えてしまったようです。",
     "imageAlt": "後ろめたそうなアライグマ"
-  }
+  },
+  "goshuin": {
+    "browse": {
+      "goToMap": "地図へ移動",
+      "locationRequired": "位置情報が必要です",
+      "locationMessage": "近接順で検索するには、位置情報へのアクセス許可が必要です。",
+      "locationDenied": "位置情報へのアクセスがブロックされました",
+      "locationDeniedMessage": "位置情報の利用が拒否されたため、近くの結果を表示できません。ブラウザの設定で有効にしてください。",
+      "locationError": "位置情報を取得できません",
+      "locationErrorMessage": "現在、位置情報を取得できませんでした。もう一度お試しください。",
+      "tryAgain": "もう一度試す"
+    },
+    "filter": {
+      "title": "{count, plural, =0 {フィルター} other {フィルター ({count})}}",
+      "affiliation": "種類",
+      "shinto": "神社",
+      "buddhist": "寺院",
+      "format": "御朱印の形式",
+      "written": "御朱印帳に直接",
+      "paper": "書き置き",
+      "cut": "切り絵",
+      "other": "その他",
+      "layoutLength": "レイアウトの長さ",
+      "onePage": "1 ページ",
+      "twoPages": "2 ページ",
+      "threePages": "3 ページ",
+      "fourPages": "4 ページ",
+      "pagesCount": "{count} ページ"
+    },
+    "search": {
+      "label": "検索",
+      "placeholder": "寺院、都市名など..."
+    },
+    "sort": {
+      "label": "並べ替え",
+      "newest": "新着順",
+      "comments": "コメント数順",
+      "proximity": "現在地に近い順"
+    },
+    "list": {
+      "noResults": "結果が見つかりませんでした",
+      "unknownCreator": "不明な投稿者",
+      "imageAlt": "御朱印",
+      "avatarAlt": "アバター"
+    },
+    "map": {
+      "loading": "地図を読み込み中...",
+      "attribution": "© OpenStreetMap 協力者"
+    },
+    "dashboard": {
+      "title": "マイ御朱印"
+    },
+    "enrichment": {
+      "pending": "保留中",
+      "processing": "処理中",
+      "complete": "完了",
+      "failed": "失敗",
+      "goshuin": "御朱印",
+      "temple": "寺院",
+      "goshuinProcessing": "御朱印情報を取得中...",
+      "templeProcessing": "寺院情報を取得中...",
+      "goshuinComplete": "御朱印情報の取得完了",
+      "templeComplete": "寺院情報の取得完了",
+      "failedMessage": "情報の取得に失敗しました",
+      "statusFilter": "ステータスで絞り込む"
+    }
+  },
+  "end": "結果の最後"
 }
