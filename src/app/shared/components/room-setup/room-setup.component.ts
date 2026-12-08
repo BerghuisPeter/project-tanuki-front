@@ -1,4 +1,4 @@
-import { Component, EventEmitter, inject, Input, OnDestroy, Output } from '@angular/core';
+import { Component, EventEmitter, inject, Input, OnDestroy, Output, ChangeDetectionStrategy } from '@angular/core';
 import { MatButtonModule } from "@angular/material/button";
 import { MatCardModule } from "@angular/material/card";
 import { MatFormFieldModule } from "@angular/material/form-field";
@@ -18,6 +18,7 @@ import { debounceTime, Subscription } from "rxjs";
     ReactiveFormsModule,
   ],
   templateUrl: './room-setup.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './room-setup.component.scss'
 })
 export class RoomSetupComponent implements OnDestroy {

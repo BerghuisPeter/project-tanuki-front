@@ -3,10 +3,15 @@ import eslint from '@eslint/js';
 import tseslint from '@typescript-eslint/eslint-plugin';
 import tsParser from '@typescript-eslint/parser';
 import angular from '@angular-eslint/eslint-plugin';
+import angularEslint from 'angular-eslint';
 import angularTemplate from '@angular-eslint/eslint-plugin-template';
 import angularTemplateParser from '@angular-eslint/template-parser';
 
 import globals from 'globals';
+
+// angular-eslint 22 no longer exposes `configs` on the plugin packages; the premade
+// rule sets live in the umbrella package as arrays of flat configs.
+const rulesOf = (config) => Object.assign({}, ...[config].flat().map((c) => c.rules));
 
 export default [
   {
@@ -38,7 +43,10 @@ export default [
     rules: {
       ...eslint.configs.recommended.rules,
       ...tseslint.configs.recommended.rules,
-      ...angular.configs.recommended.rules,
+      ...rulesOf(angularEslint.configs.tsRecommended),
+      // The Angular 22 migration pins `ChangeDetectionStrategy.Eager` on existing components to keep
+      // the v21 behaviour. Remove this override once components are moved to OnPush.
+      '@angular-eslint/prefer-on-push-component-change-detection': 'off',
       '@angular-eslint/directive-selector': [
         'error',
         {
@@ -66,8 +74,8 @@ export default [
       '@angular-eslint/template': angularTemplate,
     },
     rules: {
-      ...angularTemplate.configs.recommended.rules,
-      ...angularTemplate.configs.accessibility.rules,
+      ...rulesOf(angularEslint.configs.templateRecommended),
+      ...rulesOf(angularEslint.configs.templateAccessibility),
     },
   },
 ];

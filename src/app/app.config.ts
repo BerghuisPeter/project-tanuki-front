@@ -1,7 +1,7 @@
 import { ApplicationConfig, importProvidersFrom } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
-import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { provideHttpClient, withInterceptors, withXhr } from '@angular/common/http';
 import { BASE_PATH as BASE_PATH_AUTH } from "../openApi/auth";
 import { BASE_PATH as BASE_PATH_PROFILE } from "../openApi/profile";
 import { BASE_PATH as BASE_PATH_GOSHUIN } from "../openApi/goshuin";
@@ -14,7 +14,7 @@ import { provideAppTransloco } from 'src/app/core/i18n/transloco.provider';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes),
-    provideHttpClient(withInterceptors([authInterceptor])),
+    provideHttpClient(withXhr(), withInterceptors([authInterceptor])),
     // Replace deprecated when Angular material has replacement.
     provideAnimationsAsync(),
     importProvidersFrom(MatSnackBarModule),
